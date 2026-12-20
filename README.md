@@ -1,48 +1,69 @@
-# layered-3d：概念圖 → 遊戲 3D 模型
+# layered-3d: Concept Art → Game-Ready 3D Models
 
-一套給 Claude 用的 skill，加上一組 Blender 腳本。照它做，可以從概念圖或文字描述，做出能直接進 Unreal、Unity、Godot 的模型：
+**English** | [繁體中文](README.zh-TW.md)
 
-- 物件：塔、建築、道具、武器（高模雕刻 → 低模 → 2K 貼圖）
-- 角色：再加骨架綁定、待機／走路／攻擊動作、FBX 匯出
+A Claude skill plus a set of Blender scripts. Follow it to turn concept art (or a text description) into models that go straight into Unreal, Unity or Godot:
 
-和「直接叫 AI 建模」的差別：模型由腳本逐層重建（大形 → 零件 → 細節 → 材質），每一層都跑幾何檢查、拍審核圖、停下來給人確認；石頭用削的、木頭有紋、金屬有錘痕，所以成品不會像積木或塑膠。
+- **Props**: towers, buildings, props, weapons (sculpted high poly → low poly → 2K textures)
+- **Characters**: everything above, plus rigging, idle / walk / attack animations and FBX export
 
-## 安裝
+How it differs from "just ask an AI to model it": the model is rebuilt by script, layer by layer (blockout → parts → detail → materials). Every layer runs geometry checks, renders review sheets and stops for a human to approve. Stone is chiselled, wood has grain, metal has hammer marks, so the result doesn't look like toy blocks or plastic.
 
-需要 Blender 5.x（在 5.3 測試）與 Python 3.10 以上（`pip install pillow numpy`）。Blender 不在 PATH 時，設定環境變數 `BLENDER` 指向執行檔。
+## Install
 
-- Claude Code（外掛）：
+Requires Blender 5.x (tested on 5.3) and Python 3.10+ (`pip install pillow numpy`). If Blender is not on your PATH, set the `BLENDER` environment variable to the executable.
+
+- Claude Code (plugin):
   ```
   /plugin marketplace add Hsiung-Shao/layered-3d
   /plugin install layered-3d@layered-3d
   ```
-- Claude Code（只裝 skill）：把 `skills/concept-to-game-3d` 複製到 `~/.claude/skills/`。
-- Claude.ai／桌面版：到 Releases 下載 `concept-to-game-3d.skill` 上傳。
+- Claude Code (skill only): copy `skills/concept-to-game-3d` into `~/.claude/skills/`.
+- Claude.ai / desktop app: download `concept-to-game-3d.skill` from Releases and upload it.
 
-## 先跑範例
+The skill's instructions and reference docs are written in Traditional Chinese. Claude reads them fine and will work with you in your own language.
+
+## Try an example first
 
 ```
-python skills/concept-to-game-3d/scripts/run.py <範例資料夾> stage mat --color
-python skills/concept-to-game-3d/scripts/run.py <範例資料夾> bake
+python skills/concept-to-game-3d/scripts/run.py <example folder> stage mat --color
+python skills/concept-to-game-3d/scripts/run.py <example folder> bake
 ```
 
-- `assets/example_lantern`：符文石燈，約 3,000 面。
-- `assets/example_golem`：石巨人，含綁定與三個動作，約 6,500 面。
+- `skills/concept-to-game-3d/assets/example_lantern`: a rune stone lantern, about 3,000 triangles.
+- `skills/concept-to-game-3d/assets/example_golem`: a stone golem with a rig and three animations, about 6,500 triangles.
 
-範例請複製到別處再跑，`out/` 會產生在模型資料夾裡。
+Copy an example somewhere else before running it; `out/` is created inside the model folder.
 
-## 怎麼用
+## Usage
 
-對 Claude 說「照這張概念圖做一個遊戲用的 3D 模型」或「幫這隻怪物加骨架和走路動作」，skill 會帶著它一關一關做，並在每關給你審核圖確認。
+Ask Claude something like "build a game-ready 3D model from this concept art" or "rig this monster and give it a walk cycle". The skill walks it through one stage at a time and shows you a review sheet to approve at each stage.
 
-## 限制
+## Pipeline
 
-- 骨架為人形（Unreal Mannequin 骨名）；不含手指、表情、四足、翅膀、即時布料。
-- 引擎端只產生檔案並讀回核對，材質與播放需在引擎裡自己確認。
-- 烘焙需要顯示卡才快；沒有也能跑。
+| Stage | What happens | Command |
+|---|---|---|
+| Spec | Read the concept, write sizes, part list, materials, triangle budget | `fit_camera.py` (with concept art) |
+| L1 blockout | Big shapes and proportions only | `run.py M stage l1` |
+| L2 parts | Every visible part, all attached | `run.py M stage l2` |
+| L3 detail | Chiselling, cracks, wood grain, hammer marks, carved runes | `run.py M stage l3` |
+| Materials | Colours, roughness, emission | `run.py M stage mat --color` |
+| Low poly | Same scripts rebuilt with fewer segments | `run.py M low` |
+| Bake | Low poly + textures + FBX/GLB, high vs low side-by-side check | `run.py M bake` |
+| Rig* | Skeleton, weights, six extreme poses | `run.py M rig` |
+| Animate* | Idle, walk, attack…, checked frame by frame | `run.py M anim` |
+| Export* | Skeletal mesh, weapon, one FBX per animation, read back and verified | `run.py M export` |
 
-## 授權
+\*Characters only. Any failed check exits non-zero so you never build on a broken stage.
 
-[MIT](LICENSE)。用這套工具做出來的模型屬於做的人，不受此授權限制。
+## Limitations
 
-人體底模若使用 Blender 官方 Human Base Meshes，該素材為 CC0，請自行下載並保留來源紀錄。
+- Humanoid skeletons only (Unreal Mannequin bone names); no fingers, facial rig, quadrupeds, wings or real-time cloth.
+- On the engine side it only produces files and reads them back; check materials and playback in your engine yourself.
+- Baking is fast with a GPU; it also runs without one, just slower.
+
+## License
+
+[MIT](LICENSE). Models you make with these tools are yours and are not covered by this license.
+
+If you use Blender's official Human Base Meshes as a starting body, that asset is CC0; download it yourself and keep a record of the source.
