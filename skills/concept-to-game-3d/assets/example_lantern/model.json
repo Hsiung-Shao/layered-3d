@@ -1,0 +1,14 @@
+{
+ "name": "RuneLantern",
+ "height": 1.6,
+ "width": 0.92,
+ "budget": 9000,
+ "texture": 2048,
+ "stages": ["l1", "l2", "l3", "mat"],
+ "game_pitch": 62,
+ "views": {
+  "head": [-30, 12, 1.7, 1.15],
+  "rune": [0, 6, 0.95, 0.62],
+  "foot": [-35, 24, 1.5, 0.2]
+ }
+}

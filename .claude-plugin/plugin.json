@@ -1,0 +1,7 @@
+{
+  "name": "layered-3d",
+  "version": "0.1.0",
+  "description": "概念圖到遊戲 3D 模型的 Blender 分層建模流程：規格、L1–L3、材質、低模烘焙、骨架綁定、動作、匯出，每關有自動檢查與審核圖。",
+  "license": "MIT",
+  "repository": "https://github.com/Hsiung-Shao/layered-3d"
+}

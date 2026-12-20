@@ -1,0 +1,17 @@
+{
+ "shoulder_helpers": false,
+ "joints": {
+  "pelvis": [0, 0.02, 0.60], "spine_01": [0, 0.02, 0.70], "spine_02": [0, 0.02, 0.84], "spine_03": [0, 0.02, 0.98],
+  "neck_01": [0, -0.02, 1.16], "head": [0, -0.05, 1.25], "head_top": [0, -0.06, 1.50],
+  "clavicle": [0.08, 0.02, 1.10], "shoulder": [0.36, 0.02, 1.10], "elbow": [0.445, 0.02, 0.815], "wrist": [0.475, -0.01, 0.54], "hand_tip": [0.48, -0.04, 0.37],
+  "hip": [0.155, 0.02, 0.555], "knee": [0.18, 0.0, 0.34], "ankle": [0.19, 0.03, 0.11], "ball": [0.20, -0.115, 0.035], "toe": [0.20, -0.21, 0.03], "heel": [0.195, 0.125, 0.0]
+ },
+ "rigid": {
+  "Pelvis": "pelvis", "Waist": "spine_01", "Chest": "spine_03", "Neck": "neck_01", "Head": "head", "Brow": "head", "Eye*": "head",
+  "PadL": "upperarm_l", "ShoulderL": "upperarm_l", "UpArmL": "upperarm_l", "ElbowL": "lowerarm_l", "ForeL": "lowerarm_l", "FistL": "hand_l",
+  "PadR": "upperarm_r", "ShoulderR": "upperarm_r", "UpArmR": "upperarm_r", "ElbowR": "lowerarm_r", "ForeR": "lowerarm_r", "FistR": "hand_r",
+  "HipL": "thigh_l", "ThighL": "thigh_l", "KneeL": "calf_l", "ShinL": "calf_l", "FootL": "foot_l", "ToeL": "ball_l",
+  "HipR": "thigh_r", "ThighR": "thigh_r", "KneeR": "calf_r", "ShinR": "calf_r", "FootR": "foot_r", "ToeR": "ball_r"
+ },
+ "weapon": {"parts": ["Haft", "Hammer*"], "bone": "weapon_r", "grip": [-0.48, -0.03, 0.458], "axis": [0, -1, 0.06]}
+}

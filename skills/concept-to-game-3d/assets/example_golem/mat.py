@@ -1,0 +1,5 @@
+K.stone('M_Stone')
+K.stone('M_Dark', light='8f8f94', dark='76777e', warm='8a857c', stain='5c5b5c', joint='35323a', worn='bdbcba')
+K.wood('M_Wood', axis='y')
+K.metal('M_Iron')
+K.glow('M_Glow', '7fe0ff', 1.6, '2a78d0')

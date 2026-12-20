@@ -1,0 +1,11 @@
+{
+  "name": "layered-3d",
+  "owner": {"name": "Hsiung-Shao"},
+  "plugins": [
+    {
+      "name": "layered-3d",
+      "source": "./",
+      "description": "概念圖到遊戲 3D 模型的 Blender 分層建模流程：規格、L1–L3、材質、低模烘焙、骨架綁定、動作、匯出。"
+    }
+  ]
+}

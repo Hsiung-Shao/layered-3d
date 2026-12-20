@@ -1,0 +1,11 @@
+# L1 大形：只有大塊體。石台兩階、柱身三段、燈室、屋頂。
+K.lathe('Core', [(0, 0), (.37, 0), (.37, .088), (.26, .088), (.26, .18), (0, .18)], 'M_Joint', seg=72, low_seg=24, smooth=False, density=.3)
+K.lathe('Step', [(0, .08), (.345, .08), (.345, .186), (0, .186)], 'M_Joint', seg=72, low_seg=24, smooth=False, density=.3)
+K.box('ShaftLow', (.32, .32, .15), (0, 0, .195), 'M_Stone', taper=.975)
+K.box('ShaftMid', (.29, .29, .40), (0, 0, .345), 'M_Stone', taper=.90, density=1.5)
+K.box('ShaftTop', (.275, .275, .155), (0, 0, .745), 'M_Stone', taper=1.0)
+K.box('Tray', (.44, .44, .075), (0, 0, .895), 'M_Stone', taper=1.14)
+K.box('Flame', (.18, .18, .31), (0, 0, .965), 'M_Glow', bv=0)
+K.box('Eave', (.64, .64, .055), (0, 0, 1.265), 'M_Stone', taper=.97)
+K.box('Roof', (.58, .58, .19), (0, 0, 1.315), 'M_Stone', taper=.34)
+K.lathe('Finial', [(0, 0), (.085, 0), (.085, .025), (.045, .04), (.072, .07), (.06, .095), (0, .115)], 'M_Iron', seg=48, low_seg=20, loc=(0, 0, 1.485))

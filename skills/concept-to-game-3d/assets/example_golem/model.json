@@ -1,0 +1,14 @@
+{
+ "name": "RuneGolem",
+ "height": 1.5,
+ "width": 1.2,
+ "budget": 14000,
+ "texture": 2048,
+ "cull": false,
+ "stages": ["l1", "l2", "l3", "mat"],
+ "game_pitch": 55,
+ "views": {
+  "face": [-20, 4, 1.6, 1.25],
+  "foot": [-35, 12, 1.6, 0.25]
+ }
+}

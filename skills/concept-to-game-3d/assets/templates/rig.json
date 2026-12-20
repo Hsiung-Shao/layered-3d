@@ -1,0 +1,29 @@
+{
+ "joints": {
+  "pelvis": [0, 0.02, 0.95],
+  "spine_01": [0, 0.02, 1.05],
+  "spine_02": [0, 0.02, 1.18],
+  "spine_03": [0, 0.03, 1.31],
+  "neck_01": [0, 0.02, 1.5],
+  "head": [0, 0, 1.58],
+  "head_top": [0, 0, 1.8],
+  "clavicle": [0.03, 0.02, 1.44],
+  "shoulder": [0.18, 0.03, 1.43],
+  "elbow": [0.33, 0.03, 1.17],
+  "wrist": [0.45, -0.02, 0.94],
+  "hand_tip": [0.52, -0.05, 0.78],
+  "hip": [0.09, 0.02, 0.93],
+  "knee": [0.11, 0, 0.5],
+  "ankle": [0.12, 0.03, 0.09],
+  "ball": [0.13, -0.1, 0.02],
+  "toe": [0.14, -0.18, 0.02],
+  "heel": [0.12, 0.08, 0]
+ },
+ "skin": ["Body"],
+ "rigid": {"Helmet*": "head"},
+ "follow": {"Skirt*": ["pelvis", "thigh"]},
+ "weapon": {"parts": ["Sword*"], "bone": "weapon_r", "grip": [-0.48, -0.03, 0.86], "axis": [0, -1, 0]},
+ "shoulder_helpers": true,
+ "extra_bones": [],
+ "stretch_ok": []
+}

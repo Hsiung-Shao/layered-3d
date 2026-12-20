@@ -1,0 +1,9 @@
+{
+ "name": "MyProp",
+ "height": 1.0,
+ "width": 0.6,
+ "budget": 8000,
+ "texture": 2048,
+ "game_pitch": 55,
+ "views": {"detail": [-25, 10, 1.5, 0.6]}
+}
